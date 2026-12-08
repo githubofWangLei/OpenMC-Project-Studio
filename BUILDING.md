@@ -16,7 +16,13 @@ This builds and tests the public source, gathers the actual DLL dependencies of 
 
 ## Linux x86-64 and macOS Apple Silicon
 
-The native release workflow creates a conda-forge SDK. Use the same pins as `.github/workflows/unix-release.yml`. On Linux install Xvfb and a working OpenGL implementation to exercise the GUI in a headless build. With the SDK activated:
+The native release workflow creates a conda-forge SDK. Use the same pins as `.github/workflows/unix-release.yml`. The Linux package uses the host graphics stack. For a headless Ubuntu 22.04 workstation, install the virtual X server and Mesa/GLVND runtime packages used by the acceptance tests:
+
+```sh
+sudo apt-get install xvfb libgl1 libegl1 libopengl0 libgles2 libgl1-mesa-dri libglx-mesa0 libegl-mesa0 fonts-noto-cjk
+```
+
+With the SDK activated, run the command for your platform:
 
 ```sh
 # Linux, with a virtual X display
