@@ -1,6 +1,6 @@
 """Print the two canonical Markdown guides using Python-Markdown and Chromium.
 
-Install Markdown with 'python -m pip install Markdown'. On Windows the script
+Install dependencies with 'python -m pip install Markdown PyMuPDF'. On Windows the script
 discovers Chrome or Edge. Elsewhere pass --browser /path/to/chromium. For
 Chinese text install Microsoft YaHei or Noto Sans CJK SC before rendering.
 """
@@ -14,6 +14,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 import markdown
+import pymupdf
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,7 +102,15 @@ def render(guide, work, browser):
                     f'--print-to-pdf={target}', html.as_uri()], check=True, timeout=120)
     if not target.is_file() or not target.read_bytes().startswith(b'%PDF-'):
         raise RuntimeError(f'No PDF produced for {guide.name}')
-    shutil.copyfile(target, guide.with_suffix('.pdf'))
+    named_pdf = work / f'{language}-bookmarked.pdf'
+    with pymupdf.open(target) as pdf:
+        destinations = pdf.resolve_names()
+        outline = [[1, f'OpenMC Project Studio · {title}', 1]]
+        for number, heading in re.findall(r'^## (\d\d)[　 ]+(.+)$', source, re.M):
+            outline.append([2, f'{number}  {heading}', destinations[f's{number}']['page'] + 1])
+        pdf.set_toc(outline, collapse=0)
+        pdf.save(named_pdf, garbage=4, deflate=True)
+    shutil.copyfile(named_pdf, guide.with_suffix('.pdf'))
 
 
 if __name__ == '__main__':

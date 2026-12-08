@@ -17,7 +17,8 @@ void record(const QDir& dir,const QString& name,const QJsonObject& obj){
 }
 }
 
-void MainWindow::showTaskPhase(const QString& label,int done,int total){
+void MainWindow::showTaskPhase(const QString& phase,int done,int total){
+    const QString label=StudioLanguage::diagnosticText(phase);
     const QString count=total>0?QString("  %1 / %2").arg(done).arg(total):QString();
     const qint64 seconds=taskClock.isValid()?taskClock.elapsed()/1000:0;
     taskBanner->setText(label+count+QString(uiText("    已用 %1:%2")).arg(seconds/60).arg(seconds%60,2,10,QChar('0')));

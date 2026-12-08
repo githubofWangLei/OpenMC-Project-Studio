@@ -42,7 +42,7 @@ def dependencies(bin_dir, sdk_dirs, objdump):
 
 def package(args):
     app = next(args.build.glob("OpenMCProjectStudio-v" + args.version + ".exe"))
-    label = f"OpenMC-Project-Studio-{args.version}-windows-x86_64"
+    label = f"OpenMCProjectStudio-v{args.version}-windows-x86_64"
     args.output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output) as temp:
         root = Path(temp) / label
@@ -78,6 +78,7 @@ def package(args):
         licenses = root / "licenses"
         copy_tree(args.qt / "LICENSES", licenses / "Qt")
         copy_tree(args.qt / "sbom", licenses / "Qt/sbom")
+        copy_tree(ROOT / "packaging/windows/notices", licenses / "Qt/embedded")
         for name in ["LICENSE_LGPL_21.txt", "OCCT_LGPL_EXCEPTION.txt"]:
             shutil.copy2(args.occt / name, licenses)
         for name in ["gcc", "mingw-w64", "winpthreads"]:

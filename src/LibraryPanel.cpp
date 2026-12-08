@@ -108,8 +108,8 @@ LibraryPanel::LibraryPanel(QString kind,QString path,QWidget* parent):QWidget(pa
  connect(load,&QPushButton::clicked,this,[this]{auto p=QFileDialog::getOpenFileName(this,uiText("加载到当前工程"),{},this->kind=="sources"?uiText("OpenMC源文件 (*.xml *.json *.h5 *.hdf5)"):"OpenMC XML / JSON (*.xml *.json)");if(p.isEmpty())return;try{importFile(p);}catch(const std::exception& e){QMessageBox::warning(this,uiText("加载失败"),QString::fromUtf8(e.what()));}});
  if(kind=="materials"){
  auto recipe=new QPushButton(uiText("混合材料 / NCrystal…"));layout->addWidget(recipe);
- connect(recipe,&QPushButton::clicked,this,[this]{int id=1;for(auto m:used)id=qMax(id,m.toObject()["id"].toInt()+1);QJsonObject value{{"id",id},{"name","混合材料"}};if(editMaterialRecipe(this,used,value))merge({value});});}
- if(kind=="sources"){auto create=new QPushButton(uiText("自由定义源…"));layout->addWidget(create);connect(create,&QPushButton::clicked,this,[this]{int id=1;QSet<int> ids;for(auto v:used)ids.insert(v.toObject()["id"].toInt());while(ids.contains(id))++id;QJsonObject o{{"id",id},{"name","自由定义源"}};if(editSourceConfig(this,o)){used.append(o);refresh(used.size()-1);emit changed();}});}connect(clearButton,&QPushButton::clicked,this,&LibraryPanel::clear);connect(editButton,&QPushButton::clicked,this,&LibraryPanel::edit);
+ connect(recipe,&QPushButton::clicked,this,[this]{int id=1;for(auto m:used)id=qMax(id,m.toObject()["id"].toInt()+1);QJsonObject value{{"id",id},{"name",uiText("混合材料")}};if(editMaterialRecipe(this,used,value))merge({value});});}
+ if(kind=="sources"){auto create=new QPushButton(uiText("自由定义源…"));layout->addWidget(create);connect(create,&QPushButton::clicked,this,[this]{int id=1;QSet<int> ids;for(auto v:used)ids.insert(v.toObject()["id"].toInt());while(ids.contains(id))++id;QJsonObject o{{"id",id},{"name",uiText("自由定义源")}};if(editSourceConfig(this,o)){used.append(o);refresh(used.size()-1);emit changed();}});}connect(clearButton,&QPushButton::clicked,this,&LibraryPanel::clear);connect(editButton,&QPushButton::clicked,this,&LibraryPanel::edit);
  connect(usedList,&QTreeWidget::customContextMenuRequested,this,[this](QPoint p){auto item=usedList->itemAt(p);if(!item||!item->data(0,Qt::UserRole).isValid())return;usedList->setCurrentItem(item);QMenu menu;auto edit=menu.addAction(uiText("查看 / 编辑"));auto remove=menu.addAction(uiText("删除此项"));auto chosen=menu.exec(usedList->viewport()->mapToGlobal(p));if(chosen==remove)removeSelected();else if(chosen==edit)this->edit();});
  details=new QPlainTextEdit;details->setReadOnly(true);details->setMaximumHeight(200);layout->addWidget(details);
 }
@@ -151,7 +151,7 @@ void LibraryPanel::edit(){
 
 void LibraryPanel::createMaterial(){
  int id=1;QSet<int> ids;for(auto v:used)ids.insert(v.toObject()["id"].toInt());while(ids.contains(id))++id;
- QJsonObject value{{"id",id},{"name","自定义材料"},{"density",1.0},{"densityUnits","g/cm3"},{"fractionType","ao"},{"nuclides",QJsonArray{}}};
+ QJsonObject value{{"id",id},{"name",uiText("自定义材料")},{"density",1.0},{"densityUnits","g/cm3"},{"fractionType","ao"},{"nuclides",QJsonArray{}}};
  if(!editMaterialConfig(this,value))return;
  if(ids.contains(value["id"].toInt())){QMessageBox::warning(this,uiText("编号冲突"),uiText("当前工程已有此材料ID，材料未添加"));return;}
  used.append(value);refresh(used.size()-1);emit changed();

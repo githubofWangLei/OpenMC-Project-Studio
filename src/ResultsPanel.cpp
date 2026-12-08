@@ -351,10 +351,10 @@ void ResultsPanel::reply(const QJsonObject& m){
         rawView->showPage(m["page"].toObject());views->setTabVisible(4,true);views->setCurrentWidget(rawView);
         status->setText(m["filetype"]=="statepoint"?uiText("已打开原始 statepoint，正在读取 tally…"):uiText("已打开原始输出文件   ")+currentSource);return;
     }
-    if(kind=="rawOnly"){status->setText(uiText("可浏览原始文件。Tally 读取信息   ")+m["error"].toString());return;}
+    if(kind=="rawOnly"){status->setText(uiText("可浏览原始文件。Tally 读取信息   ")+StudioLanguage::diagnosticText(m["error"].toString()));return;}
     if(kind=="raw" || (kind=="error" && m["action"]=="raw")){
         if(m["seq"].toInt()==rawSequence){
-            if(kind=="raw")rawView->showPage(m);else status->setText(m["error"].toString());
+            if(kind=="raw")rawView->showPage(m);else status->setText(StudioLanguage::diagnosticText(m["error"].toString()));
         }
         return;
     }
@@ -384,7 +384,7 @@ void ResultsPanel::reply(const QJsonObject& m){
         if(exporting)pendingExport.clear();
         if(m["seq"].toInt()==sequence){
             if(!exporting){table->setRowCount(0);plot->series={};plot->update();summary->clear();}
-            saveButton->setEnabled(exporting);status->setText(m["error"].toString());
+            saveButton->setEnabled(exporting);status->setText(StudioLanguage::diagnosticText(m["error"].toString()));
         }
         return;
     }

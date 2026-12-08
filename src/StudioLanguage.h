@@ -12,6 +12,7 @@ namespace StudioLanguage {
 void initialize(QApplication& app);
 bool english();
 QString catalogText(const QString& source);
+QString diagnosticText(const QString& source);
 void addMenu(QMainWindow& window);
 void openGuide();
 }

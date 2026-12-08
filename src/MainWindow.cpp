@@ -101,7 +101,7 @@ QString MainWindow::line(const QString& key)const{return fields.value(key)?field
 QLineEdit* MainWindow::field(QFormLayout* form,QString key,QString label,QString value){auto w=new QLineEdit(value);w->setObjectName(key);fields[key]=w;form->addRow(label,w);connect(w,&QLineEdit::textChanged,this,[this]{mark();if(!loading)QTimer::singleShot(0,this,&MainWindow::refreshInfo);});return w;}
 QComboBox* MainWindow::choice(QFormLayout* form,QString key,QString label,QStringList values){auto w=new QComboBox;w->setObjectName(key);w->addItems(values);choices[key]=w;form->addRow(label,w);connect(w,&QComboBox::currentTextChanged,this,[this]{mark();refreshJobActions();});return w;}
 void MainWindow::mark(){if(loading)return;dirty=true;setWindowTitle(StudioAppearance::name()+" "+StudioAppearance::version()+" · "+line("name")+" *");}
-void MainWindow::error(const QString& s){appendLog(uiText("错误：")+s);showRunLog();runHistory->setCurrentItem(runHistory->topLevelItem(0));QMessageBox::warning(this,"OpenMC Project Studio",s);}
+void MainWindow::error(const QString& s){appendLog(uiText("错误：")+s);showRunLog();runHistory->setCurrentItem(runHistory->topLevelItem(0));QMessageBox::warning(this,"OpenMC Project Studio",StudioLanguage::diagnosticText(s));}
 void MainWindow::protect(std::function<void()> fn){
  try{fn();}
  catch(const CadConversionFailure& e){

@@ -2,6 +2,8 @@
   "schema": 1,
   "application": "OpenMCStudio",
   "geometryMode": "xml",
+  "world": 5.0,
+  "worldCenter": [0.0, 0.0, 0.0],
   "geometryXml": "<geometry>\n  <surface boundary=\"vacuum\" coeffs=\"0 0 0 5\" id=\"10\" type=\"sphere\"/>\n  <cell id=\"1\" material=\"1\" region=\"-10\"/>\n</geometry>\n",
   "rawGeometryIndex": {
     "cells": [

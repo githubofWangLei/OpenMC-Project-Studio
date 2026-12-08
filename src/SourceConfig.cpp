@@ -33,7 +33,7 @@ QJsonObject legacyPointSource(const QJsonObject& cfg){
  auto direction=cfg["direction"].toArray();if(direction.size()!=3)direction={0,0,1};
  auto position=cfg["source"].toArray();if(position.size()!=3)position={0,0,0};
  bool directional=cfg["directional"].toBool()||cfg["angular"].toString()=="directional";
- return {{"id",1},{"name","点源"},{"type","independent"},{"particle",cfg["particle"].toString("neutron")},{"strength",1.0},
+ return {{"id",1},{"name",uiText("点源")},{"type","independent"},{"particle",cfg["particle"].toString("neutron")},{"strength",1.0},
  {"space",QJsonObject{{"type","point"},{"xyz",position}}},{"angle",directional?QJsonObject{{"type","monodirectional"},{"reference_uvw",direction}}:QJsonObject{{"type","isotropic"}}},
  {"energy",QJsonObject{{"type","discrete"},{"x",QJsonArray{cfg["energy"].toDouble(14e6)}},{"p",QJsonArray{1.0}}}}};
 }
@@ -47,9 +47,9 @@ QJsonArray sourcesFromXml(const QString& text,const QString& name){
  QDomDocument doc;doc.setContent(text);auto root=doc.documentElement();if(root.tagName()=="model")root=root.firstChildElement("settings");if(root.tagName()!="settings"&&root.tagName()!="sources"&&root.tagName()!="source")throw std::runtime_error(uiText("需要source、sources、settings或model XML"));QJsonArray rows;auto add=[&](QDomElement source){QDomDocument context;auto s=context.createElement("settings");context.appendChild(s);for(auto mesh=root.firstChildElement("mesh");!mesh.isNull();mesh=mesh.nextSiblingElement("mesh"))s.appendChild(context.importNode(mesh,true));s.appendChild(context.importNode(source,true));rows.append(QJsonObject{{"id",rows.size()+1},{"name",name+QString(" / Source %1").arg(rows.size()+1)},{"category","导入源"},{"xml",context.toString(2)}});};if(root.tagName()=="source")add(root);else for(auto source=root.firstChildElement("source");!source.isNull();source=source.nextSiblingElement("source"))add(source);if(rows.isEmpty())throw std::runtime_error(uiText("文件中没有粒子源"));return rows;
 }
 bool editSourceConfig(QWidget* parent,QJsonObject& value){
- QDialog dialog(parent);dialog.setWindowTitle(uiText("粒子源定义 · cm / eV / s"));dialog.resize(850,700);auto layout=new QVBoxLayout(&dialog);auto tabs=new QTabWidget;layout->addWidget(tabs);auto basic=new QWidget;auto form=new QFormLayout(basic);auto name=new QLineEdit(value["name"].toString("自由定义源"));auto particle=new QComboBox;particle->addItems({"neutron","photon","electron","positron"});particle->setCurrentText(value["particle"].toString("neutron"));auto strength=new QDoubleSpinBox;strength->setRange(0,1e30);strength->setDecimals(8);strength->setValue(value["strength"].toDouble(1));form->addRow(uiText("名称"),name);form->addRow(uiText("粒子"),particle);form->addRow(uiText("相对强度"),strength);
+ QDialog dialog(parent);dialog.setWindowTitle(uiText("粒子源定义 · cm / eV / s"));dialog.resize(850,700);auto layout=new QVBoxLayout(&dialog);auto tabs=new QTabWidget;layout->addWidget(tabs);auto basic=new QWidget;auto form=new QFormLayout(basic);auto name=new QLineEdit(value["name"].toString(uiText("自由定义源")));auto particle=new QComboBox;particle->addItems({"neutron","photon","electron","positron"});particle->setCurrentText(value["particle"].toString("neutron"));auto strength=new QDoubleSpinBox;strength->setRange(0,1e30);strength->setDecimals(8);strength->setValue(value["strength"].toDouble(1));form->addRow(uiText("名称"),name);form->addRow(uiText("粒子"),particle);form->addRow(uiText("相对强度"),strength);
  auto spatial=new QComboBox;
- for(const auto& option:QList<QPair<QString,QString>>{{"点源","point"},{uiText("长方体体源"),"box"},{uiText("矩形面源"),"rectangle"},{uiText("圆盘面源（XY）"),"disk"},{uiText("球体体源"),"sphere"},{uiText("圆柱体源（Z 轴）"),"cylinder"}})
+ for(const auto& option:QList<QPair<QString,QString>>{{uiText("点源"),"point"},{uiText("长方体体源"),"box"},{uiText("矩形面源"),"rectangle"},{uiText("圆盘面源（XY）"),"disk"},{uiText("球体体源"),"sphere"},{uiText("圆柱体源（Z 轴）"),"cylinder"}})
   spatial->addItem(option.first,option.second);
  auto so=value["space"].toObject();
  auto kind=so["type"].toString("point");

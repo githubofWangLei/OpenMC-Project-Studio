@@ -80,6 +80,32 @@ QString catalogText(const QString& source) {
     return match == catalog.cend() ? source : QString::fromUtf8(match.value());
 }
 
+QString diagnosticText(const QString& source) {
+    if (!useEnglish) return source;
+    const QString exact = catalogText(source);
+    if (exact != source) return exact;
+    // Only match known worker messages at the presentation boundary. Paths,
+    // raw logs, solver files and imported names retain their original text.
+    struct Message { QRegularExpression pattern; const char* key; };
+    static const Message messages[] = {
+        {QRegularExpression("^XML 第 ([0-9]+) 行：(.*)$"), "XML 第 %1 行：%2"},
+        {QRegularExpression("^检查几何并准备显示网格 ([0-9]+) / ([0-9]+)：(.*)$"), "检查几何并准备显示网格 %1 / %2：%3"},
+        {QRegularExpression("^检查 ([0-9]+) / ([0-9]+)：(.*)$"), "检查 %1 / %2：%3"},
+        {QRegularExpression("^D1S 第 ([0-9]+) 行的步末时刻无效或与同一步不一致。$"), "D1S 第 %1 行的步末时刻无效或与同一步不一致。"},
+        {QRegularExpression("^报告只有 ([0-9]+)/([0-9]+) 行，请将同次运行的 tally-results.csv 与 results.json 放在一起，或打开 statepoint。$"),
+         "报告只有 %1/%2 行，请将同次运行的 tally-results.csv 与 results.json 放在一起，或打开 statepoint。"}
+    };
+    for (const auto& message : messages) {
+        const auto match = message.pattern.match(source);
+        if (!match.hasMatch()) continue;
+        QString translated = uiText(message.key);
+        const auto fields = match.capturedTexts().mid(1);
+        for (const auto& field : fields) translated = translated.arg(field);
+        return translated;
+    }
+    return source;
+}
+
 void addMenu(QMainWindow& window) {
     auto menu = window.menuBar()->addMenu("语言 / Language");
     menu->setObjectName("languageMenu");

@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import zipfile
 
 
 def output(*args):
@@ -184,6 +185,13 @@ def add_resources(pkg, source):
     for language in ("en", "zh-CN"):
         manual = Path("docs/manual") / f"User-Guide.{language}.pdf"
         copy(source / manual, pkg.data / manual)
+    for wheel in (source / "scripts/plasma_deps").glob("*.whl"):
+        with zipfile.ZipFile(wheel) as archive:
+            for entry in archive.namelist():
+                if "license" in Path(entry).name.lower() and not entry.endswith("/"):
+                    target = pkg.data / "licenses" / wheel.name.split("-")[0] / Path(entry).name
+                    target.parent.mkdir(parents=True,exist_ok=True)
+                    target.write_bytes(archive.read(entry))
     for parent in (pkg.prefix / "share/qt6", pkg.prefix / "lib/qt6", pkg.prefix):
         path = parent / "translations/qtbase_zh_CN.qm"
         if path.exists():
@@ -247,7 +255,8 @@ def main():
             pkg.enqueue(args.build / exe, pkg.bin / exe)
         plugins = next(p for p in (pkg.prefix/"lib/qt6/plugins",pkg.prefix/"plugins") if p.is_dir())
         suffix = ".dylib" if mac else ".so"
-        groups = {"platforms":["qcocoa" if mac else "qxcb","qoffscreen"],"imageformats":["qjpeg","qsvg","qico"],"iconengines":["qsvgicon"]}
+        groups = {"platforms":["qcocoa" if mac else "qxcb","qoffscreen"],
+                  "imageformats":["qjpeg","qsvg","qico","qtiff","qwebp"],"iconengines":["qsvgicon"]}
         if not mac:
             groups["xcbglintegrations"] = ["qxcb-glx-integration"]
         for group, names in groups.items():
