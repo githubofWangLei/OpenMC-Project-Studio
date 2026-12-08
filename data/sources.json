@@ -1,0 +1,201 @@
+[
+  {
+    "name": "各向同性单能点源",
+    "category": "独立源",
+    "type": "independent",
+    "particle": "neutron",
+    "strength": 1.0,
+    "space": {
+      "type": "point",
+      "xyz": [
+        0,
+        0,
+        0
+      ]
+    },
+    "angle": {
+      "type": "isotropic"
+    },
+    "energy": {
+      "type": "discrete",
+      "x": [
+        10000000.0
+      ],
+      "p": [
+        1.0
+      ]
+    },
+    "reference": "https://docs.openmc.org/en/stable/usersguide/settings.html#external-source-distributions",
+    "description": "根据OpenMC官方源定义示例/API适配；使用前请调整几何范围与能量参数。"
+  },
+  {
+    "name": "10 MeV 均匀立方体脉冲源",
+    "category": "官方教程适配",
+    "type": "independent",
+    "particle": "neutron",
+    "strength": 1.0,
+    "space": {
+      "type": "box",
+      "lower_left": [
+        -5,
+        -5,
+        -5
+      ],
+      "upper_right": [
+        5,
+        5,
+        5
+      ]
+    },
+    "angle": {
+      "type": "isotropic"
+    },
+    "energy": {
+      "type": "discrete",
+      "x": [
+        10000000.0
+      ],
+      "p": [
+        1.0
+      ]
+    },
+    "reference": "https://docs.openmc.org/en/stable/usersguide/settings.html#external-source-distributions",
+    "description": "根据OpenMC官方源定义示例/API适配；使用前请调整几何范围与能量参数。",
+    "time": {
+      "type": "uniform",
+      "a": 0,
+      "b": 1e-06
+    }
+  },
+  {
+    "name": "Watt裂变谱体源",
+    "category": "能谱示例",
+    "type": "independent",
+    "particle": "neutron",
+    "strength": 1.0,
+    "space": {
+      "type": "box",
+      "lower_left": [
+        -5,
+        -5,
+        -5
+      ],
+      "upper_right": [
+        5,
+        5,
+        5
+      ]
+    },
+    "angle": {
+      "type": "isotropic"
+    },
+    "energy": {
+      "type": "watt",
+      "a": 988000.0,
+      "b": 2.249e-06
+    },
+    "reference": "https://docs.openmc.org/en/stable/usersguide/settings.html#external-source-distributions",
+    "description": "根据OpenMC官方源定义示例/API适配；使用前请调整几何范围与能量参数。"
+  },
+  {
+    "name": "30°锥角定向源",
+    "category": "角分布示例",
+    "type": "independent",
+    "particle": "neutron",
+    "strength": 1.0,
+    "space": {
+      "type": "point",
+      "xyz": [
+        0,
+        0,
+        0
+      ]
+    },
+    "angle": {
+      "type": "polar_azimuthal",
+      "mu": {
+        "type": "uniform",
+        "a": 0.9659258262890683,
+        "b": 1.0
+      },
+      "phi": {
+        "type": "uniform",
+        "a": 0.0,
+        "b": 6.283185307179586
+      },
+      "reference_uvw": [
+        1,
+        0,
+        0
+      ]
+    },
+    "energy": {
+      "type": "discrete",
+      "x": [
+        10000000.0
+      ],
+      "p": [
+        1.0
+      ]
+    },
+    "reference": "https://docs.openmc.org/en/stable/usersguide/settings.html#external-source-distributions",
+    "description": "根据OpenMC官方源定义示例/API适配；使用前请调整几何范围与能量参数。"
+  },
+  {
+    "name": "仅裂变材料采样的体源",
+    "category": "约束示例",
+    "type": "independent",
+    "particle": "neutron",
+    "strength": 1.0,
+    "space": {
+      "type": "box",
+      "lower_left": [
+        -5,
+        -5,
+        -5
+      ],
+      "upper_right": [
+        5,
+        5,
+        5
+      ]
+    },
+    "angle": {
+      "type": "isotropic"
+    },
+    "energy": {
+      "type": "watt",
+      "a": 988000.0,
+      "b": 2.249e-06
+    },
+    "reference": "https://docs.openmc.org/en/stable/usersguide/settings.html#external-source-distributions",
+    "description": "根据OpenMC官方源定义示例/API适配；使用前请调整几何范围与能量参数。",
+    "constraints": {
+      "fissionable": true
+    }
+  },
+  {
+    "name": "Maxwell能谱点源",
+    "category": "能谱示例",
+    "type": "independent",
+    "particle": "neutron",
+    "strength": 1.0,
+    "space": {
+      "type": "point",
+      "xyz": [
+        0,
+        0,
+        0
+      ]
+    },
+    "angle": {
+      "type": "isotropic"
+    },
+    "energy": {
+      "type": "maxwell",
+      "theta": 1289500.0
+    },
+    "reference": "https://docs.openmc.org/en/stable/usersguide/settings.html#external-source-distributions",
+    "description": "根据OpenMC官方源定义示例/API适配；使用前请调整几何范围与能量参数。"
+  }
+]

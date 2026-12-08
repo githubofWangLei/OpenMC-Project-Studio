@@ -1,0 +1,16 @@
+OpenMC Project Studio 0.23.0 | Windows x64
+
+解压到可写目录，打开 bin\OpenMCProjectStudio-v0.23.0.exe。
+独立结果查看器是 bin\OpenMCResultsViewer.exe。
+点击“语言 / Language”选择界面语言。中英文 PDF 在 docs\manual。
+先打开 examples\water-sphere.omcp。计算前请到“工程”页选择实际安装的
+OpenMC 运行环境和适用于模型材料的 cross_sections.xml。运行活化、停堆
+和燃耗还需要相应的燃耗链。软件源代码和第三方许可见 LICENSE、THIRD-PARTY.md。
+
+Extract this entire archive to a writable directory. Open
+bin\OpenMCProjectStudio-v0.23.0.exe, or bin\OpenMCResultsViewer.exe for results.
+Choose a language in 语言 / Language. Both PDF guides are in docs\manual.
+Open examples\water-sphere.omcp. In Project, select your installed OpenMC
+runtime and its cross_sections.xml before running. Activation, shutdown dose
+and depletion require a suitable depletion chain. The terms for the original
+software and the third-party components are in LICENSE and THIRD-PARTY.md.

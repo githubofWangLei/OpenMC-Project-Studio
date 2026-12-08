@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 155" role="img" aria-labelledby="title desc">
+  <title id="title">Water sphere / 水球</title>
+  <desc id="desc">Five-centimetre water sphere in section. A point at the centre emits neutrons isotropically. / 半径五厘米的水球剖面，中心为各向同性中子点源。</desc>
+  <defs>
+    <pattern id="water" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 8L8 0" stroke="#b6dfdf" stroke-width=".8"/></pattern>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#116c72"/></marker>
+  </defs>
+  <rect x=".5" y=".5" width="599" height="154" rx="4" fill="#eff7f6" stroke="#c5dfdc"/>
+  <g fill="none">
+    <circle cx="139" cy="77.5" r="61" fill="#d7eeeb"/>
+    <circle cx="139" cy="77.5" r="61" fill="url(#water)" stroke="#166c72" stroke-width="2.2"/>
+    <path d="M47 77.5H225M139 5V149" stroke="#658e90" stroke-dasharray="3 4" opacity=".65"/>
+    <g stroke="#116c72" stroke-width="1.6" marker-end="url(#tip)">
+      <path d="M142 74L160 56"/><path d="M136 74L119 57"/><path d="M136 81L114 103"/><path d="M142 81L159 98"/>
+    </g>
+    <path d="M139 77.5H200L233 49H280" stroke="#176f75" stroke-width="1.5"/>
+    <path d="M142 80L215 112H280" stroke="#bf6f3a" stroke-width="1.3"/>
+    <circle cx="139" cy="77.5" r="5" fill="#ce743b" stroke="white" stroke-width="1.5"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="293" y="55" fill="#18454d" font-size="20">r = 5 cm</text>
+    <text x="293" y="118" fill="#804528" font-size="20">O = (0, 0, 0) cm</text>
+    <text x="515" y="36" fill="#32747b" font-size="15">XY</text>
+  </g>
+</svg>

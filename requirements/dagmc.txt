@@ -1,0 +1,7 @@
+cad_to_dagmc==0.15.1
+cadquery==2.8.0
+cadquery-ocp==7.9.3.1.1
+vtk==9.6.2
+gmsh==4.15.2
+h5py==3.16.0
+cad-to-dagmc-mesher==0.3.7

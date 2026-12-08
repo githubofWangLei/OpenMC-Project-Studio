@@ -1,0 +1,219 @@
+[
+  {
+    "name": "轻水 Water",
+    "density": 0.997,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "约293 K的入门模板；可按温度调整密度，使用c_H_in_H2O热散射数据。",
+    "nuclides": [
+      {
+        "type": "nuclide",
+        "name": "H1",
+        "fraction": 2
+      },
+      {
+        "type": "nuclide",
+        "name": "O16",
+        "fraction": 1
+      }
+    ],
+    "sab": [
+      "c_H_in_H2O"
+    ]
+  },
+  {
+    "name": "轻水 Water（无SAB测试模板）",
+    "density": 1,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "用于软件链路测试，未启用束缚热散射；实际计算应选择合适SAB。",
+    "nuclides": [
+      {
+        "type": "nuclide",
+        "name": "H1",
+        "fraction": 2
+      },
+      {
+        "type": "nuclide",
+        "name": "O16",
+        "fraction": 1
+      }
+    ],
+    "sab": []
+  },
+  {
+    "name": "铝 Aluminium",
+    "density": 2.7,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "自然铝，室温参考密度。",
+    "nuclides": [
+      {
+        "type": "element",
+        "name": "Al",
+        "fraction": 1
+      }
+    ],
+    "sab": []
+  },
+  {
+    "name": "铁 Iron",
+    "density": 7.874,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "自然铁，室温参考密度。",
+    "nuclides": [
+      {
+        "type": "element",
+        "name": "Fe",
+        "fraction": 1
+      }
+    ],
+    "sab": []
+  },
+  {
+    "name": "铜 Copper",
+    "density": 8.96,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "自然铜，室温参考密度。",
+    "nuclides": [
+      {
+        "type": "element",
+        "name": "Cu",
+        "fraction": 1
+      }
+    ],
+    "sab": []
+  },
+  {
+    "name": "钨 Tungsten",
+    "density": 19.25,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "自然钨，室温参考密度。",
+    "nuclides": [
+      {
+        "type": "element",
+        "name": "W",
+        "fraction": 1
+      }
+    ],
+    "sab": []
+  },
+  {
+    "name": "硅 Silicon",
+    "density": 2.329,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "自然硅，室温参考密度。",
+    "nuclides": [
+      {
+        "type": "element",
+        "name": "Si",
+        "fraction": 1
+      }
+    ],
+    "sab": []
+  },
+  {
+    "name": "石墨 Graphite",
+    "density": 1.7,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "示例体密度随牌号变化；需自行核对石墨SAB名称与适用温度。",
+    "nuclides": [
+      {
+        "type": "element",
+        "name": "C",
+        "fraction": 1
+      }
+    ],
+    "sab": []
+  },
+  {
+    "name": "聚乙烯 Polyethylene",
+    "density": 0.94,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "CH2组成，示例密度；可按实际库补充c_H_in_CH2。",
+    "nuclides": [
+      {
+        "type": "nuclide",
+        "name": "H1",
+        "fraction": 2
+      },
+      {
+        "type": "element",
+        "name": "C",
+        "fraction": 1
+      }
+    ],
+    "sab": []
+  },
+  {
+    "name": "不锈钢304（示例）",
+    "density": 8.0,
+    "densityUnits": "g/cm3",
+    "fractionType": "wo",
+    "description": "质量份额示例，不代表采购牌号化验；使用前按实测成分修改。",
+    "nuclides": [
+      {
+        "type": "element",
+        "name": "Fe",
+        "fraction": 0.7
+      },
+      {
+        "type": "element",
+        "name": "Cr",
+        "fraction": 0.19
+      },
+      {
+        "type": "element",
+        "name": "Ni",
+        "fraction": 0.1
+      },
+      {
+        "type": "element",
+        "name": "Mn",
+        "fraction": 0.01
+      }
+    ],
+    "sab": []
+  },
+  {
+    "name": "硼化碳 B4C",
+    "density": 2.52,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "自然硼B4C组成；B-10富集度需按实际材料修改。",
+    "nuclides": [
+      {
+        "type": "element",
+        "name": "B",
+        "fraction": 4
+      },
+      {
+        "type": "element",
+        "name": "C",
+        "fraction": 1
+      }
+    ],
+    "sab": []
+  },
+  {
+    "name": "氦气 Helium",
+    "density": 0.000166,
+    "densityUnits": "g/cm3",
+    "fractionType": "ao",
+    "description": "约1atm、293K的参考密度；按实际压力温度修改。",
+    "nuclides": [
+      {
+        "type": "element",
+        "name": "He",
+        "fraction": 1
+      }
+    ],
+    "sab": []
+  }
+]

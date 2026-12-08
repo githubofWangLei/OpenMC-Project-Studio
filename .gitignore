@@ -1,0 +1,9 @@
+build*/
+release-out/
+__pycache__/
+*.pyc
+*.user
+.csg-engine-cache/
+.csg-preview-cache/
+logs/
+recovery/

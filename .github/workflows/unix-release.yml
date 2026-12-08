@@ -1,0 +1,61 @@
+name: Native Linux and macOS distributions
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Native platform to build
+        type: choice
+        options: [both, linux-x86_64, macos-arm64]
+        default: both
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x86_64
+            os: ubuntu-22.04
+            extra: patchelf libgl-devel libegl-devel
+          - platform: macos-arm64
+            os: macos-15
+            extra: ''
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        if: &selected github.event_name != 'workflow_dispatch' || inputs.platform == 'both' || inputs.platform == matrix.platform
+      - uses: mamba-org/setup-micromamba@v2
+        if: *selected
+        with:
+          environment-name: studio-sdk
+          create-args: >-
+            -c conda-forge --strict-channel-priority
+            python=3.12 cmake ninja cxx-compiler freetype
+            qt6-main=6.10.* occt=7.9.3=novtk_* ${{ matrix.extra }}
+          init-shell: bash
+      - name: Install software GL and virtual display
+        if: (github.event_name != 'workflow_dispatch' || inputs.platform != 'macos-arm64') && runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libgl1 fonts-noto-cjk
+      - name: Compile, relocate and exercise the packaged binaries
+        if: *selected
+        shell: bash -el {0}
+        env:
+          STUDIO_BUILD_TESTS: 'ON'
+          STUDIO_BUILD_JOBS: '2'
+          STUDIO_BUILD_DIR: ${{ runner.temp }}/studio-build
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 bash scripts/Build-Unix.sh
+          else
+            bash scripts/Build-Unix.sh
+          fi
+      - uses: actions/upload-artifact@v4
+        if: *selected
+        with:
+          name: OpenMCProjectStudio-${{ matrix.platform }}
+          path: release-out/artifacts/${{ matrix.platform }}/*
+          if-no-files-found: error
+          compression-level: 0

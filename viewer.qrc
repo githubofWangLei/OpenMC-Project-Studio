@@ -1,0 +1,11 @@
+<RCC><qresource prefix="/">
+<file>data/studio-en.json</file>
+<file>scripts/neutronics_results.py</file>
+<file>scripts/runtime_support.py</file>
+<file>scripts/neutronics.py</file>
+<file>scripts/solver_tasks.py</file>
+<file>scripts/source_result_tools.py</file>
+<file>scripts/viewer_raw.py</file>
+<file>scripts/viewer_d1s.py</file>
+<file>scripts/result_viewer.py</file>
+</qresource></RCC>

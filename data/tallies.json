@@ -1,0 +1,473 @@
+[
+  {
+    "name": "规则网格通量",
+    "description": "三维mesh通量；按源粒子归一；网格体积与源强需另行归一。",
+    "scores": [
+      "flux"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "mesh",
+        "mesh": {
+          "type": "regular",
+          "dimension": [
+            20,
+            20,
+            20
+          ],
+          "lower_left": [
+            -20,
+            -20,
+            -20
+          ],
+          "upper_right": [
+            20,
+            20,
+            20
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "指定栅元通量",
+    "description": "bins填写几何信息页中的栅元编号。",
+    "scores": [
+      "flux"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "cell",
+        "bins": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "指定材料反应率",
+    "description": "按材料ID筛选区域，支持多材料。",
+    "scores": [
+      "total",
+      "absorption"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "material",
+        "bins": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "全局核素反应率",
+    "description": "无空间filter；可修改nuclides。",
+    "scores": [
+      "absorption",
+      "fission",
+      "nu-fission"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": []
+  },
+  {
+    "name": "栅元能谱",
+    "description": "前碰撞能量群，单位eV。",
+    "scores": [
+      "flux"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "cell",
+        "bins": [
+          1
+        ]
+      },
+      {
+        "type": "energy",
+        "bins": [
+          0,
+          0.625,
+          100000.0,
+          1000000.0,
+          20000000.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "网格核热",
+    "description": "中子局部核热eV/source；耦合计算可改heating。",
+    "scores": [
+      "heating-local"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "mesh",
+        "mesh": {
+          "type": "regular",
+          "dimension": [
+            20,
+            20,
+            20
+          ],
+          "lower_left": [
+            -20,
+            -20,
+            -20
+          ],
+          "upper_right": [
+            20,
+            20,
+            20
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "网格表面电流",
+    "description": "每网格边界的partial current；不能与普通mesh过滤混用。",
+    "scores": [
+      "current"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "meshsurface",
+        "mesh": {
+          "type": "regular",
+          "dimension": [
+            20,
+            20,
+            20
+          ],
+          "lower_left": [
+            -20,
+            -20,
+            -20
+          ],
+          "upper_right": [
+            20,
+            20,
+            20
+          ]
+        }
+      }
+    ],
+    "estimator": "analog"
+  },
+  {
+    "name": "几何表面电流",
+    "description": "bins为现有surface ID；CAD自动生成表面ID以导出报告为准。",
+    "scores": [
+      "current"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "surface",
+        "bins": [
+          1
+        ]
+      }
+    ],
+    "estimator": "analog"
+  },
+  {
+    "name": "散射转移矩阵",
+    "description": "能量入/出群，需analog估计。",
+    "scores": [
+      "scatter"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "energy",
+        "bins": [
+          0,
+          1000000.0,
+          20000000.0
+        ]
+      },
+      {
+        "type": "energyout",
+        "bins": [
+          0,
+          1000000.0,
+          20000000.0
+        ]
+      }
+    ],
+    "estimator": "analog"
+  },
+  {
+    "name": "氚产生",
+    "description": "MT=105的(n,t)率；需合适核素和截面数据。",
+    "scores": [
+      "(n,t)"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": []
+  },
+  {
+    "name": "DPA损伤能",
+    "description": "damage-energy eV/source；DPA还需原子数及位移阈能换算。",
+    "scores": [
+      "damage-energy"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": []
+  },
+  {
+    "name": "裂变功率",
+    "description": "recoverable/prompt能量依赖库中可选数据。",
+    "scores": [
+      "kappa-fission",
+      "fission-q-recoverable",
+      "fission-q-prompt"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": []
+  },
+  {
+    "name": "延迟中子群",
+    "description": "延迟群1..6。",
+    "scores": [
+      "delayed-nu-fission"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "delayedgroup",
+        "bins": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "name": "光子脉冲高度",
+    "description": "仅cell与energy过滤，使用光子源和所需光子数据。",
+    "scores": [
+      "pulse-height"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "cell",
+        "bins": [
+          1
+        ]
+      },
+      {
+        "type": "energy",
+        "bins": [
+          0,
+          100000.0,
+          1000000.0,
+          20000000.0
+        ]
+      }
+    ],
+    "estimator": "analog"
+  },
+  {
+    "name": "反应MT自定义",
+    "description": "以102为例，scores可填写其他ENDF MT数字。",
+    "scores": [
+      "102"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": []
+  },
+  {
+    "name": "Legendre散射矩",
+    "description": "多项式展开的阶数由order设置。",
+    "scores": [
+      "scatter"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "legendre",
+        "order": 3
+      }
+    ],
+    "estimator": "analog"
+  },
+  {
+    "name": "能量响应函数",
+    "description": "任意分段响应；响应系数和单位由用户提供。",
+    "scores": [
+      "flux"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "energyfunction",
+        "energy": [
+          0,
+          1000000.0,
+          20000000.0
+        ],
+        "y": [
+          0,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "name": "圆柱网格通量",
+    "description": "r/phi/z网格，phi单位rad。",
+    "scores": [
+      "flux"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "mesh",
+        "mesh": {
+          "type": "cylindrical",
+          "r_grid": [
+            0,
+            5,
+            10
+          ],
+          "phi_grid": [
+            0,
+            6.283185307179586
+          ],
+          "z_grid": [
+            -10,
+            0,
+            10
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "球网格通量",
+    "description": "r/theta/phi网格，角度单位rad。",
+    "scores": [
+      "flux"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "mesh",
+        "mesh": {
+          "type": "spherical",
+          "r_grid": [
+            0,
+            5,
+            10
+          ],
+          "theta_grid": [
+            0,
+            3.141592653589793
+          ],
+          "phi_grid": [
+            0,
+            6.283185307179586
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "非均匀直角网格",
+    "description": "各方向网格边界可不同间距。",
+    "scores": [
+      "flux"
+    ],
+    "nuclides": [
+      "total"
+    ],
+    "filters": [
+      {
+        "type": "mesh",
+        "mesh": {
+          "type": "rectilinear",
+          "x_grid": [
+            -10,
+            0,
+            10
+          ],
+          "y_grid": [
+            -10,
+            0,
+            10
+          ],
+          "z_grid": [
+            -10,
+            0,
+            10
+          ]
+        }
+      }
+    ]
+  }
+]
