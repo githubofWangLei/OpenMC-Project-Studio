@@ -181,6 +181,9 @@ def add_resources(pkg, source):
         copy(public_notices,pkg.data / "THIRD-PARTY.md")
     for name in ("water-sphere.omcp", "heat-exchanger.step"):
         copy(source / "examples" / name, pkg.data / "examples" / name)
+    for language in ("en", "zh-CN"):
+        manual = Path("docs/manual") / f"User-Guide.{language}.pdf"
+        copy(source / manual, pkg.data / manual)
     for parent in (pkg.prefix / "share/qt6", pkg.prefix / "lib/qt6", pkg.prefix):
         path = parent / "translations/qtbase_zh_CN.qm"
         if path.exists():
