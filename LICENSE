@@ -1,0 +1,52 @@
+OpenMC Project Studio Source-Available License 1.0
+Copyright (c) 2026 Wang Lei and the OpenMC Project Studio development team.
+
+1. Scope. This license covers original OpenMC Project Studio code,
+documentation and artwork for which the copyright holders can grant these
+permissions (the Work). Dependencies and separately identified third-party
+materials remain under their respective terms.
+
+2. Permission. You may run the Work, study its source, make and use
+modifications, and share copies of the Work or your modifications in source
+or executable form, subject to the conditions below. Retain this license,
+copyright notices and third-party notices. Identify the changes you
+distribute and provide these same license terms for the covered portions.
+
+3. Commercial software. Without prior written permission from the copyright
+holders, you may not use the Work or any substantial portion of it to
+develop, incorporate into, offer, license, distribute or operate a commercial
+software product or commercial hosted software service. This includes selling
+the Work or a modified version, paid access, subscriptions, and bundling it
+with a paid product. Distribution free of charge does not remove this
+condition when the Work forms part of a commercial software offering.
+Running the application to produce your own calculation results does not by
+itself constitute developing or distributing commercial software. Your input
+models, calculation results and independent software do not become subject to
+this license merely because you use the Work.
+
+4. Third-party rights. Nothing here limits permissions granted independently
+under third-party licenses, including permission to replace, modify or debug
+shared libraries, relink the application with modified versions, or reverse
+engineer for those purposes. No trademark rights are granted.
+
+5. Warranty. The Work is provided as is, without warranty of any kind,
+including merchantability, fitness for a particular purpose and
+noninfringement. To the extent permitted by law the copyright holders are
+not liable for claims, damages or other liability resulting from its use.
+
+Contact for separate commercial permission: 1689480109@qq.com.
+
+中文说明
+
+本许可适用于团队拥有相应授权权利的原创代码、文档和图形。允许学习、运行、
+修改并分享源码或可执行文件。分发时须保留许可和权利声明，注明所作修改，
+并对受本许可覆盖的部分保留相同条款。
+
+未经著作权人事先书面授权，不得使用本软件或其实质部分开发商业化软件，
+不得将其集成到商业产品、销售原版或修改版、提供收费软件服务或搭售。上述
+商业软件提供方式即使将本组件标为免费，也受此限制。用本软件运行自己的模型
+并生成计算结果本身不构成开发商业化软件。本许可不因此覆盖用户的模型、
+计算结果或独立开发的软件。
+
+第三方组件适用各自许可，用户保留相应的替换、修改、调试和重新链接权利。
+本软件按现状提供。完整许可条款见以上英文正文。商业授权请联系 1689480109@qq.com。
