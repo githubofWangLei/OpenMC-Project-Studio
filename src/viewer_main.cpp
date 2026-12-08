@@ -1,8 +1,10 @@
 #include "StudioLanguage.h"
 #include "ResultsPanel.h"
+#include "NativeRuntime.h"
 #include "RuntimePicker.h"
 
 int main(int argc,char** argv) {
+    configureStudioFontConfig();
     QApplication app(argc,argv);
     app.setOrganizationName("OpenMCStudio");app.setApplicationName("OpenMCResultsViewer");
     StudioLanguage::initialize(app);

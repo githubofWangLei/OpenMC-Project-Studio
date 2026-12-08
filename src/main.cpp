@@ -7,6 +7,7 @@ int main(int argc,char** argv){
 #ifdef Q_OS_LINUX
     if(qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) qputenv("QT_QPA_PLATFORM","xcb");
 #endif
+    configureStudioFontConfig();
     QApplication app(argc,argv);
     configureStudioOcctResources();
     QCoreApplication::setOrganizationName("OpenMCStudio");

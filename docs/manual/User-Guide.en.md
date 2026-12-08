@@ -163,3 +163,82 @@ Coupled depletion updates the transport calculation as composition changes, at t
 4. Click **Depletion and Shutdown Photons**, browse for the chain or inherit the Transport setting, then choose predictor or CE/CM. Under **Depletion normalization** use fixed neutron source rate for fixed source, or fission-Q power or deposited-energy power for an eigenvalue model. The power methods use different energy responses; energy-deposition normalization requires appropriate heating data and photon physics.
 5. Click **Run Transport-Coupled Depletion by Time Step**. Inspect material activity and files under **Task Results**. In `depletion-inventory.csv`, filter by `time_s`, material and nuclide to read the atom counts. Retain `depletion_results.h5` as the full history for a restart.
 6. To continue, browse to the earlier `depletion_results.h5` in the optional inventory restart field. Enter only the additional steps. Keep material IDs, chain nuclide order and effective volumes compatible. Run in the new task directory and verify the original history, first appended step and final cumulative time. For transport-particle restart, use the Statepoint procedure in section 05. [OpenMC depletion normalization and integration](https://docs.openmc.org/en/stable/usersguide/depletion.html)
+
+<a id="s11"></a>
+
+## 11 Set weight windows by stage
+
+| Particle and task | Where to configure it under **Transport → Variance Reduction** |
+|---|---|
+| Standard neutron or photon transport | **Standard Transport → Standard Neutron / Photon Transport**. Inherit settings, disable windows, load HDF5 or choose MAGIC. |
+| Independent cell activation | **Standard Transport → Independent Cell Activation**. Reuse standard settings, select a file or generate neutron windows. |
+| Coupled D1S transport | **D1S**. Load a neutron, photon or mixed HDF5 window file. Select one particle species for generation. |
+| Two R2S transport stages | **R2S**. Configure irradiation-neutron and decay-photon stages separately. Photon windows can be associated with individual step ends. |
+
+1. For standard transport choose the MAGIC mode and enter three mesh counts, lower and upper bounds (cm), energy edges (eV) and particle. Select **Generate file only** or **Apply and update each batch**. Return to **Workflow** and run standard transport. In the checks panel review the path, particle type and bins with a positive lower bound. To use the file, select the HDF5 loading mode and browse to `weight_windows.h5`.
+2. For R2S choose **Generate MAGIC weight windows** in the stage you want to generate. Enter separate neutron/photon mesh bounds, energy groups and update modes. Select cell, mesh or instance R2S. Configure activation, photon responses and selected step ends for that workflow, then click **Run R2S and Generate Selected Stage Windows**.
+3. After completion check `r2s-weight-window-report.json`. Each step end with a nonzero photon source can have its own file. Click **Apply Windows from This Run** or **Load from Generation Report…** and inspect the step index, cumulative time and file. Run the applicable R2S workflow in section 07 or 08 again. Check compatibility after a change to the timetable, geometry or source.
+4. The activation neutron groups under **Activation / R2S** determine reaction-rate treatment. Weight-window energy groups control splitting and roulette. Check means, uncertainties and efficiency in the same physical response bins and with the same normalization. Count of positive window bins measures window coverage; examine the actual detector uncertainty separately. [OpenMC variance reduction](https://docs.openmc.org/en/stable/usersguide/variance_reduction.html)
+
+<a id="s12"></a>
+
+## 12 Inspect geometry, volumes and nuclear data
+
+**Kernel plots and stochastic volumes**
+
+1. Click **Project → Calculation Tools → Geometry Checks and Volumes → Kernel Plots**. Choose a slice, voxel, solid/wireframe ray trace or an imported plot definition. For a slice, set XY/XZ/YZ, origin, field of view, pixels and coloring by material or cell. Click **Run Kernel Plot**. In **Geometry Check Results**, click a slice to read coordinates or open the output file.
+2. Select **Stochastic Volume**. Choose cell, material or universe, check the domains and set samples per iteration. Manual sampling bounds are global cm coordinates and must enclose the entire region after clipping, transformation and repetition. Optionally enter a target relative precision. Click **Run Stochastic Volume Calculation**. Review volumes, 1σ errors and bounds. Double-click a row to inspect nuclide atom counts.
+3. Select the desired cell rows and click **Apply Selected Cell Volumes**. Return to **Transport → Volumes** to check them. Volume for a cell ID includes all its occurrences. An individual occurrence needs its own matching volume for instance-specific normalization. The task summary is `geometry-results.json`.
+
+**Assemble a nuclear data index**
+
+1. Click **Project → Calculation Tools → Nuclear Data and Diagnostics → Nuclear Data**. Choose existing OpenMC HDF5, neutron/photon/thermal ACE or the supported ENDF route. Add input files. Enter the processing temperature, companion neutron evaluation or relaxation data when required. Neutron and thermal ENDF processing requires NJOY in the selected environment.
+2. Click **Generate Cross Section Index**. On success, click **Use Generated Index in Current Project**. Run a preflight and check isotope, thermal scattering, temperature and photon coverage for this model.
+
+**Lost particles and overlaps.** Click **Debug → Run Geometry Overlap Check**. In **Nuclear Data and Diagnostics → Lost Particles and Overlaps**, select the transport log and/or particle restart HDF5, then click **Read Diagnostics**. Select a cell row and **Locate Selected Cell in Current Geometry** or click **Mark Particle Restart Position in Viewport** for a coordinate row. The coordinate is the particle’s restart state; use history or collision records to investigate its final location.
+
+<a id="s13"></a>
+
+## 13 Use advanced solvers and source tools
+
+Open the following tools under **Project → Calculation Tools**. Each task has a separate run directory and a results page with its output files.
+
+| Tool | Procedure and output |
+|---|---|
+| **Solvers and Activation → Multigroup and Random Ray** | Select a macroscopic MGXS file and choose **Read Multigroup Library and Datasets**. Map materials to datasets and check density multipliers under **Materials and Schedule**. Alternatively select a generation method, energy structure and particles per batch, click **Generate MGXS from Continuous-Energy Model**, then **Apply This MGXS to Current Project**. |
+| **Spatial Mesh / Multigroup and Random Ray** | Define mesh and ray-source bounds enclosing the entire geometry. Set rays per batch, inactive batches, active and inactive track lengths (cm) and source-region shape. Click **Run Random Ray Mesh Flux** or **Generate FW-CADIS Weight Windows**. Read the mesh-flux Statepoint or load the HDF5 windows for later transport. |
+| **Solvers and Activation → Eigenvalue** | Prepare an eigenvalue model and inactive batches. Set IFP generations and delayed groups, then **Calculate Effective Generation Time and Delayed Fraction**. For power normalization enter total W and select the global energy score. Click **Normalize Responses to Total Power**. Keep `power-normalization.json` with its Statepoint. |
+| **Sources and Results → Sources** | Select project sources, an HDF5 bank, the native radial-profile tokamak source or the thermal-fusion mesh source. For the latter two enter geometry plus radial emissivity, or the density, temperature, composition and mesh needed by the thermal model. Check whether to use modeled or entered emission rate. Source biasing supports equal-probability source selection and discrete-spectrum sampling probabilities in spectrum order. Click **Check Selected OpenMC Environment**. |
+| **Sources and Results → Recording** | Set surface IDs, crossing direction and record limit. Click **Run and Record Surface Source**. To replay the bank, select it on **Sources**. For normalization per upstream source particle, retain its adjacent `.h5.json` and use the upstream source rate. External banks normalized per record require a matching physical source rate. For tracks or collisions select records and limits, then **Run and Record Tracks / Collisions**. |
+| **Sources and Results → File Postprocessing** | Select a Statepoint or particle file. Click **View Particle Positions, Energies and Tracks** to explore projections. **Read Mesh Tallies and Filters** lets you choose mesh, score, nuclide and non-mesh bins before exporting 3D VTK. For tallies with the required nuclide-resolved microscopic responses, enter a project material ID to export its virtual-material response. |
+| **Sources and Results → Efficiency Comparison** | Select reference and candidate Statepoints, read common tallies/bins and choose the same score, nuclide, bin and clock. Click **Compare Means, Relative Errors, Times and FOM**. Use comparable normalization, timing and statistical assumptions. |
+
+<a id="s14"></a>
+
+## 14 Read, filter and export results
+
+1. In Studio, click **Project → Open Results…** or **Open Results in Separate Window**. For independent use, start Results Viewer and select a compatible WSL or local Python in **Reader Environment**. **Open Run Directory…** locates a supported primary result in a job folder.
+2. Select a Statepoint, processed JSON, D1S response CSV, text log or other supported OpenMC HDF5 file. Configure a reader capable of opening that file type. Keep the adjacent `tally-results.csv` with large reports. The viewer looks for a nearby `project.json` to restore source rate, response definitions and effective volumes. Use the stage’s own metadata for an individual R2S photon calculation.
+3. In **Response Table**, select tally, score, nuclide and filter group. Use **Displayed value** for normalized values, raw tally per source particle, multiplication by a factor or division by a reference with matching units. Division gives a dimensionless result and requires a nonzero reference. The table includes combined standard error, transport and volume components, and the raw statistics. **Calculation and Normalization** shows units, factors and metadata.
+4. For regular or rectilinear 3D mesh tallies, open **3D / Slices / Plots**. Drag with the left button to rotate, scroll to zoom and double-click to fit. Select a plane slice, cutaway, oblique slice or line profile. For plane cuts choose XY/XZ/YZ and a layer. Thresholds apply to the displayed quantity. A logarithmic scale shows nonpositive bins in grey. **Current slice only** restricts the table and export.
+5. Click **Export Data…**, choose CSV or ParaView VTK, and name the file. Mesh output retains spatial coordinates. Other tallies use bin index for VTK positions. Check selected time, tally, units, layer, thresholds and exported row count. The complete processed table from the run usually resides at `results/tally-results.csv`.
+6. Use **Activation / Cooling** to plot Bq or W by region, or **Raw File** to inspect datasets and text pages. For corrected D1S responses, open `d1s-responses.csv` and select the evaluation time. For cell R2S, open `workflow-results.json` and select cooling time.
+
+**Reading a detector row.** Check whether the reported units are per-source, volume-integrated or dose per time. Verify the physical source rate and effective detector volume in **Calculation and Normalization**, then the response coefficients and units. Match time, region, particle and units before comparing two responses.
+
+<a id="s15"></a>
+
+## 15 Troubleshoot and reproduce a result
+
+| Symptom | What to inspect or change |
+|---|---|
+| Preflight is blocked or the kernel is missing | In **Project → Runtime Configuration**, reselect the distribution, Python, executable and index. Verify every HDF5 path from inside the runtime. Read the specific error and the detected MPI/DAGMC capabilities. |
+| CAD displays correctly but conversion or transport fails | In **Geometry → Check Conversion**, use the same export route and run quick preflight, trial conversion and interference checks. Double-click the issue to locate the body. For H5M, check volume tags and material mapping. Use kernel plots to examine the transport geometry. |
+| Inventory exists but there is no dose for a requested time | Confirm you ran R2S or the dedicated D1S task. Check end-of-step selection on the schedule actually used, the photon response and chain emission spectra. For R2S inspect the stage emission rate in `photon-source.json`. |
+| Windows are missing or very few bins have a positive lower bound | Check the generation mode for the stage, that the source and mesh overlap, and that particle type and energy range match. Read the run log and coverage. Compare with a reference run after adjusting histories or mesh resolution. |
+| An inventory or transport restart is rejected | For depletion check material IDs, chain ordering and volumes. For transport select a compatible Statepoint with source bank. Set target batches above its saved batch and run into a new directory. |
+| Only raw or volume-integrated values appear | Keep the report and its associated CSV and `project.json` together. Check detector volume, source/power normalization and score units. For corrected D1S values open that run’s response CSV. |
+
+**Reproduce a reported result.** Keep the `.omcp`, geometry, external sources, library and chain identifiers, kernel version and settings. Archive the matching `project.json`, `run-manifest.json`, logs, Statepoint and stage directories. Record tally ID, nuclide, bin, time origin, normalization, unit, 1σ and any display/export selections. Review embedded local paths and user-owned data before sharing.
+
+**Kernel build and help.** To build a kernel from source, supply its source and build directories under **Project → Runtime Configuration**, with CMake, a compiler and HDF5 development files available. Click **Project → Build OpenMC Kernel**; use **Stop Build** to interrupt. **Help → User Guide** opens this guide; **OpenMC Documentation** leads to the reference manuals. Version information and acknowledgements are under **About**. [OpenMC user guide](https://docs.openmc.org/en/stable/usersguide/index.html)

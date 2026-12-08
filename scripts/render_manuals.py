@@ -37,7 +37,7 @@ h1 {font-size:36pt;letter-spacing:-.04em;max-width:100%;padding:4mm 0}
 .cover {border-top:2.5mm solid #13777a}
 .cover>p:first-of-type {font-size:16pt;letter-spacing:.02em;color:#177579;margin-top:0}
 .cover table {font-size:10pt}
-.cover img {display:block;width:100%;height:37mm;object-fit:cover}
+.cover img {display:block;width:100%;height:auto}
 h2 {font-size:22pt;border-top:1.3mm solid #16797a;border-bottom:.25mm solid #ccdedc;padding:5mm 0 4mm;margin-bottom:5mm;letter-spacing:-.025em}
 .num {display:inline-block;font-size:12pt;color:#19777a;font-weight:650;vertical-align:middle;margin-right:3mm;letter-spacing:.035em}
 p {margin:2.8mm 0}
@@ -51,6 +51,8 @@ thead {display:table-header-group}
 th {background:#e3f0ef;color:#154955;text-align:left;font-weight:650}
 td,th {border-bottom:.2mm solid #cadcdd;padding:2.25mm 2.5mm;vertical-align:top}
 td:first-child {min-width:33mm}
+html:lang(en) #s13 table {table-layout:fixed}
+html:lang(en) #s13 th:first-child {width:24%}
 tr {break-inside:avoid}
 a {color:#116967;text-decoration:underline;text-decoration-color:#85b5b3;text-underline-offset:2px;overflow-wrap:anywhere}
 code {font:.91em 'Consolas','DejaVu Sans Mono',monospace;color:#204f5b;overflow-wrap:anywhere}

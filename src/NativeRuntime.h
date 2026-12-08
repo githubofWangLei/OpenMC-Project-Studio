@@ -1,6 +1,17 @@
 #pragma once
 #include <QtCore>
 
+inline void configureStudioFontConfig() {
+#ifdef Q_OS_LINUX
+    // Use the distribution's installed fonts instead of the SDK's build prefix.
+    if (qEnvironmentVariableIsEmpty("FONTCONFIG_FILE") && qEnvironmentVariableIsEmpty("FONTCONFIG_PATH")
+            && QFileInfo::exists("/etc/fonts/fonts.conf")) {
+        qputenv("FONTCONFIG_FILE", "/etc/fonts/fonts.conf");
+        qputenv("FONTCONFIG_PATH", "/etc/fonts");
+    }
+#endif
+}
+
 inline QString studioHelper(QString name) {
 #ifdef Q_OS_WIN
     name += ".exe";
