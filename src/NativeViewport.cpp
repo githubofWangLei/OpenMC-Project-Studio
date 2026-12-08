@@ -18,6 +18,8 @@
 #include <Aspect_DisplayConnection.hxx>
 #ifdef Q_OS_MACOS
 #include <Cocoa_Window.hxx>
+#include <Aspect_GraphicDeviceDefinitionError.hxx>
+#include <OpenGl_Caps.hxx>
 #elif defined(Q_OS_LINUX)
 #include <Xw_Window.hxx>
 #else
@@ -220,7 +222,19 @@ void NativeViewport::initialize(){if(d->initialized||qEnvironmentVariable("QT_QP
  window->SetNativeHandle((Aspect_Drawable)winId());
  window->SetSize(qRound(width()*devicePixelRatioF()),qRound(height()*devicePixelRatioF()));
 #endif
- d->view->SetWindow(window);d->view->SetBgGradientColors(Quantity_Color(.92,.95,.98,Quantity_TOC_RGB),Quantity_Color(.72,.80,.88,Quantity_TOC_RGB),Aspect_GFM_VER,false);d->view->SetProj(V3d_XposYnegZpos);d->view->SetShadingModel(Graphic3d_TOSM_FRAGMENT);d->context->SetDisplayMode(AIS_Shaded,false);d->view->TriedronDisplay(Aspect_TOTP_LEFT_LOWER,Quantity_NOC_GRAY35,.085,V3d_ZBUFFER);d->initialized=true;renderScene();fit();}
+#ifdef Q_OS_MACOS
+ // A virtual display can provide Apple's software renderer without an accelerated pixel format.
+ try {
+  d->view->SetWindow(window);
+ } catch (const Aspect_GraphicDeviceDefinitionError& failure) {
+  qWarning() << "OCCT accelerated Cocoa context unavailable:" << failure.GetMessageString();
+  driver->ChangeOptions().contextNoAccel=true;
+  d->view->SetWindow(window);
+ }
+#else
+ d->view->SetWindow(window);
+#endif
+ d->view->SetBgGradientColors(Quantity_Color(.92,.95,.98,Quantity_TOC_RGB),Quantity_Color(.72,.80,.88,Quantity_TOC_RGB),Aspect_GFM_VER,false);d->view->SetProj(V3d_XposYnegZpos);d->view->SetShadingModel(Graphic3d_TOSM_FRAGMENT);d->context->SetDisplayMode(AIS_Shaded,false);d->view->TriedronDisplay(Aspect_TOTP_LEFT_LOWER,Quantity_NOC_GRAY35,.085,V3d_ZBUFFER);d->initialized=true;renderScene();fit();}
 void NativeViewport::setCsgDisplay(const QJsonObject& display,bool redraw){cancelRectanglePreview();
  QVector<CsgVisual> candidate;
  if(!display.isEmpty()){
@@ -682,7 +696,11 @@ QImage NativeViewport::viewImage(QSize output,bool transparent)const{
  params.Resolution=std::max(1,qRound(resolution*output.width()/(width()*devicePixelRatioF())));
  Image_PixMap dark,light;
  auto render=[&](Image_PixMap& pixels){return view->ToPixMap(pixels,output.width(),output.height(),Graphic3d_BT_RGB);};
- if(!render(dark))return {};
+ if(!render(dark)){
+  // Some display contexts cannot allocate a multisampled framebuffer for off-screen export.
+  params.NbMsaaSamples=0;
+  if(!render(dark))return {};
+ }
  // Reconstruct coverage from two linear-light mattes. The native GL alpha
  // blend factors used by transparent AIS shapes vary by display method.
  if(transparent){view->SetBackgroundColor(Quantity_NOC_WHITE);if(!render(light))return {};}
