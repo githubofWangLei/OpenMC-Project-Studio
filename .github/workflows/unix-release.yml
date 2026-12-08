@@ -38,7 +38,10 @@ jobs:
           init-shell: bash
       - name: Install software GL and virtual display
         if: (github.event_name != 'workflow_dispatch' || inputs.platform != 'macos-arm64') && runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libgl1 fonts-noto-cjk
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1 libegl1 libopengl0 libgles2 \
+            libgl1-mesa-dri libglx-mesa0 libegl-mesa0 fonts-noto-cjk
       - name: Compile, relocate and exercise the packaged binaries
         if: *selected
         shell: bash -el {0}
