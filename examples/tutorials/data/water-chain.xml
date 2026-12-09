@@ -1,0 +1,154 @@
+<depletion_chain>
+  <nuclide name="H1" reactions="1">
+    <reaction type="(n,gamma)" Q="2224648.0" target="H2"/>
+  </nuclide>
+  <nuclide name="H2" reactions="2">
+    <reaction type="(n,2n)" Q="-2225002.0" target="H1"/>
+    <reaction type="(n,gamma)" Q="6257402.0" target="H3"/>
+  </nuclide>
+  <nuclide name="H3" half_life="388789600.0" decay_modes="1" decay_energy="5690.0" reactions="1">
+    <decay type="beta-" target="He3" branching_ratio="1.0"/>
+    <source type="discrete" particle="electron">
+      <parameters>18590.0 1.7828336471961835e-09</parameters>
+    </source>
+    <reaction type="(n,2n)" Q="-6257557.0" target="H2"/>
+  </nuclide>
+  <nuclide name="He3" reactions="2">
+    <reaction type="(n,gamma)" Q="20577780.0" target="He4"/>
+    <reaction type="(n,p)" Q="763752.0" target="H3"/>
+  </nuclide>
+  <nuclide name="He4" reactions="0"/>
+  <nuclide name="Be9" reactions="4">
+    <reaction type="(n,2n)" Q="-1572800.0"/>
+    <reaction type="(n,gamma)" Q="6812396.0" target="Be10"/>
+    <reaction type="(n,p)" Q="-12830000.0"/>
+    <reaction type="(n,a)" Q="-600000.0"/>
+  </nuclide>
+  <nuclide name="Be10" half_life="47652000000000.0" decay_modes="1" decay_energy="202560.0" reactions="0">
+    <decay type="beta-" target="B10" branching_ratio="1.0"/>
+    <source type="discrete" particle="electron">
+      <parameters>556000.0 1.4546024942498642e-14</parameters>
+    </source>
+  </nuclide>
+  <nuclide name="B10" reactions="3">
+    <reaction type="(n,gamma)" Q="11456000.0"/>
+    <reaction type="(n,p)" Q="226241.0" target="Be10"/>
+    <reaction type="(n,a)" Q="2789323.0"/>
+  </nuclide>
+  <nuclide name="B12" half_life="0.0202" decay_modes="1" decay_energy="6406833.76" reactions="0">
+    <decay type="beta-" target="C12" branching_ratio="1.0"/>
+    <source type="discrete" particle="photon">
+      <parameters>277.0 4438030.0 1.870759631849375e-10 0.42206452422849117</parameters>
+    </source>
+    <source type="discrete" particle="electron">
+      <parameters>260.0 3068900.0 4437746.0 4438020.0 5714600.0 8929990.0 13368900.0 6.667924894432492e-08 0.027451373487522586 6.681286850477544e-08 3.0599702884372833e-09 0.5147132528910484 0.42206486737065974 33.36028163071182</parameters>
+    </source>
+  </nuclide>
+  <nuclide name="C12" reactions="3">
+    <reaction type="(n,gamma)" Q="4946285.0" target="C13"/>
+    <reaction type="(n,p)" Q="-12588000.0" target="B12"/>
+    <reaction type="(n,a)" Q="-5702000.0" target="Be9"/>
+  </nuclide>
+  <nuclide name="C13" reactions="2">
+    <reaction type="(n,gamma)" Q="8176430.0" target="C14"/>
+    <reaction type="(n,a)" Q="-3836080.0" target="Be10"/>
+  </nuclide>
+  <nuclide name="C14" half_life="179878000000.0" decay_modes="1" decay_energy="49470.0" reactions="0">
+    <decay type="beta-" target="N14" branching_ratio="1.0"/>
+    <source type="discrete" particle="electron">
+      <parameters>156475.0 3.853429438619205e-12</parameters>
+    </source>
+  </nuclide>
+  <nuclide name="C15" half_life="2.449" decay_modes="1" decay_energy="6352186.0" reactions="0">
+    <decay type="beta-" target="N15" branching_ratio="1.0"/>
+    <source type="discrete" particle="photon">
+      <parameters>977020.0 1011750.0 1157520.0 1416280.0 1748770.0 1884770.0 1988700.0 2001860.0 2030530.0 2247440.0 2725660.0 3013470.0 3042130.0 3300850.0 3779040.0 5269161.0 5297817.0 6322350.0 7298920.0 8310150.0 8568770.0 9046780.0 3.3963928814697196e-08 5.09458932220458e-06 1.4151637006123833e-06 1.3302538785756402e-06 1.1604342345021542e-06 2.8303274012247666e-06 5.09458932220458e-06 5.377622062327056e-08 1.6415898927103643e-07 5.09458932220458e-07 4.24549110183715e-06 1.1604342345021542e-05 1.9812291808573364e-06 2.3774750170288037e-05 3.3963928814697197e-06 1.0472211384531636e-05 0.17887669175740525 1.5566800706736215e-05 2.688811031163528e-05 9.057047683919253e-05 1.2170407825266496e-05 8.774014943796776e-05</parameters>
+    </source>
+    <source type="discrete" particle="electron">
+      <parameters>721990.2 1200300.0 1459080.0 2470870.0 3447920.0 4472878.0 9771700.0 9.623113164164207e-05 3.679425621592196e-05 0.00011604342345021542 2.0944422769063272e-05 5.660654802449533e-06 0.17887669175740525 0.1041560483650714</parameters>
+    </source>
+  </nuclide>
+  <nuclide name="N14" reactions="4">
+    <reaction type="(n,2n)" Q="-10553470.0"/>
+    <reaction type="(n,gamma)" Q="10833390.0" target="N15"/>
+    <reaction type="(n,p)" Q="625876.1" target="C14"/>
+    <reaction type="(n,a)" Q="-158297.0"/>
+  </nuclide>
+  <nuclide name="N15" reactions="4">
+    <reaction type="(n,2n)" Q="-10833000.0" target="N14"/>
+    <reaction type="(n,gamma)" Q="2490000.0" target="N16"/>
+    <reaction type="(n,p)" Q="-8989300.0" target="C15"/>
+    <reaction type="(n,a)" Q="-7621500.0" target="B12"/>
+  </nuclide>
+  <nuclide name="N16" half_life="7.13" decay_modes="2" decay_energy="7258573.2758" reactions="0">
+    <decay type="beta-" target="O16" branching_ratio="0.999988"/>
+    <decay type="beta-,alpha" target="C12" branching_ratio="1.2e-05"/>
+    <source type="discrete" particle="photon">
+      <parameters>525.0 867700.0 986930.0 1754900.0 1954700.0 2741500.0 2822200.0 6128630.0 6915500.0 7115150.0 8869300.0 1.1296451946853526e-06 2.0415274602747335e-07 3.30533017377814e-06 0.00011763086794916321 3.6941925471638036e-05 0.0007971678654406103 0.00012638027135034065 0.06513444754209864 3.6941925471638036e-05 0.004763564073974378 7.388385094327607e-05</parameters>
+    </source>
+    <source type="discrete" particle="electron">
+      <parameters>520.0 574599.6 834099.6 1547199.0 3302250.0 4289210.0 4369700.0 6047668.0 10419100.0 0.00013531078740192245 6.319013567517033e-10 1.1665871201569906e-06 0.0010304852894720085 0.004666348480627963 0.06435672279532732 1.1665871201569906e-05 0.00013610183068498224 0.02722036613699645</parameters>
+    </source>
+    <source type="discrete" particle="alpha">
+      <parameters>1817300.0 2011900.0 1.1665871201569906e-06 6.299570448847749e-10</parameters>
+    </source>
+  </nuclide>
+  <nuclide name="N17" half_life="4.171" decay_modes="2" decay_energy="2684407.04" reactions="0">
+    <decay type="beta-" target="O17" branching_ratio="0.049"/>
+    <decay type="beta-,n" target="O16" branching_ratio="0.951"/>
+    <source type="discrete" particle="photon">
+      <parameters>525.0 870710.0 2184480.0 3.8621825212163193e-10 0.005484022286856436 0.000565020478039754</parameters>
+    </source>
+    <source type="discrete" particle="electron">
+      <parameters>520.0 870178.1 870695.8 2183948.0 2184466.0 2740000.0 3299800.0 3594200.0 4125200.0 5623640.0 7808270.0 8679000.0 4.626186593372321e-08 4.612062743246263e-08 2.38554969478255e-09 4.0963984657882167e-10 2.1188267926490774e-11 0.011466592054336186 0.08325742926409316 0.0009970949612466249 0.06314934754561957 0.000565020478039754 0.004985474806233124 0.002658919896657666</parameters>
+    </source>
+    <source type="discrete" particle="neutron">
+      <parameters>382800.0 884000.0 1170900.0 1700300.0 0.05784247579687794 0.0009482373081455401 0.08771195100346245 0.011694926800461662</parameters>
+    </source>
+  </nuclide>
+  <nuclide name="N18" half_life="0.624" decay_modes="3" decay_energy="8138430.1" reactions="0">
+    <decay type="beta-" target="O18" branching_ratio="0.735"/>
+    <decay type="beta-,alpha" target="C14" branching_ratio="0.122"/>
+    <decay type="beta-,n" target="O17" branching_ratio="0.143"/>
+  </nuclide>
+  <nuclide name="O15" half_life="122.24" decay_modes="1" decay_energy="1755626.2" reactions="0">
+    <decay type="ec/beta+" target="N15" branching_ratio="1.0"/>
+    <source type="discrete" particle="positron">
+      <parameters>2754200.0 0.0056703794221199715</parameters>
+    </source>
+    <source type="discrete" particle="electron">
+      <parameters>380.0 5.322802174682284e-06</parameters>
+    </source>
+    <source type="discrete" particle="photon">
+      <parameters>392.0 510998.9 2.777578656131247e-08 0.011329452107672236</parameters>
+    </source>
+  </nuclide>
+  <nuclide name="O16" reactions="4">
+    <reaction type="(n,2n)" Q="-15663800.0" target="O15"/>
+    <reaction type="(n,gamma)" Q="4143194.0" target="O17"/>
+    <reaction type="(n,p)" Q="-9636800.0" target="N16"/>
+    <reaction type="(n,a)" Q="-2214300.0" target="C13"/>
+  </nuclide>
+  <nuclide name="O17" reactions="4">
+    <reaction type="(n,2n)" Q="-4144300.0" target="O16"/>
+    <reaction type="(n,gamma)" Q="8047000.0" target="O18"/>
+    <reaction type="(n,p)" Q="-7896000.0" target="N17"/>
+    <reaction type="(n,a)" Q="1819400.0" target="C14"/>
+  </nuclide>
+  <nuclide name="O18" reactions="5">
+    <reaction type="(n,2n)" Q="-8042100.0" target="O17"/>
+    <reaction type="(n,3n)" Q="-12185000.0" target="O16"/>
+    <reaction type="(n,gamma)" Q="3955900.0" target="O19"/>
+    <reaction type="(n,p)" Q="-13270000.0" target="N18"/>
+    <reaction type="(n,a)" Q="-5008000.0" target="C15"/>
+  </nuclide>
+  <nuclide name="O19" half_life="26.88" decay_modes="1" decay_energy="2724997.9" reactions="0">
+    <decay type="beta-" branching_ratio="1.0"/>
+    <source type="discrete" particle="photon">
+      <parameters>109894.0 197142.0 1149000.0 1236000.0 1356843.0 1444085.0 1553970.0 2353980.0 2582517.0 3710640.0 3797870.0 3907740.0 4180063.0 0.0006549828268684007 0.024729469723102214 1.2893362733629935e-07 4.383743329434178e-06 0.012996509635498974 0.0006807695523356605 0.0003584354839949122 4.6673973095740365e-07 4.873691113312115e-06 2.8365398013985855e-07 3.4296344871455626e-07 9.90210257942779e-07 2.0423086570069815e-05</parameters>
+    </source>
+    <source type="discrete" particle="electron">
+      <parameters>269600.1 441899.9 786600.1 820600.1 911430.2 2039751.0 3265562.0 3360600.0 3473600.0 4622457.0 4709710.0 4819600.0 1.2893362733629935e-07 2.5374137859783713e-05 1.2893362733629935e-07 1.2893362733629935e-07 2.0887247628480496e-06 2.578672546725987e-07 0.01402797865418937 1.2893362733629935e-06 4.383743329434178e-06 0.01170717336213598 1.4182699006992929e-05 0.0005157345093451974</parameters>
+    </source>
+  </nuclide>
+</depletion_chain>

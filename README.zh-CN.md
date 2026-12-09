@@ -34,7 +34,7 @@ OpenMC Project Studio 是一款用于中子、光子输运和活化分析的中�
 | --- | --- |
 | `src/`、`scripts/`、`data/` | C++/Qt 界面、OpenMC 计算驱动、数据目录和图标 |
 | `third_party/` | 随附的第三方组件及来源说明 |
-| `examples/` | 可公开使用的水球教学工程和换热器 STEP 装配 |
+| [`examples/`](examples/README.md) | 九个经本机验证的蒙卡例题，附中英文操作步骤和结果；另有水球入门工程与换热器 STEP 装配 |
 | `docs/manual/` | 中英文操作手册 |
 | `packaging/`、`.github/workflows/`、`tests/` | 构建和发行工具、公开测试 |
 | [GitHub Releases](https://github.com/githubofWangLei/OpenMC-Project-Studio/releases) | 分平台程序包、源码归档、手册和 SHA-256 校验值 |

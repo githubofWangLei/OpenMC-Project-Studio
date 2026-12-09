@@ -1,0 +1,421 @@
+{
+  "studio": "0.23.0",
+  "kernel": "0.15.3",
+  "host": "Windows x86-64 GUI and project preparation, WSL2 Ubuntu 20.04 OpenMC",
+  "threads": 2,
+  "mpiRanks": 1,
+  "particlesPerBatch": 3000,
+  "batches": 12,
+  "dataDirectoryName": "nndc_hdf5",
+  "dataSHA256": {
+    "cross_sections.xml": "2789cb61537a56a14b555ca97f439ed14896bd6db9bfe6460e066db3c96843db",
+    "neutron/H1.h5": "022130262d45cb9babfc334833413af0af14eb7efe862eadd7c8646237705b23",
+    "neutron/O16.h5": "734ac82a4b9f8ea71e6ac774906edba6d512ef7c16c7d5e4010039a5e9997092",
+    "photon/H.h5": "4e67117bcadf29f7870b2d2ceba2aa579b6dadfdf6d75035cc2f9fff52da08e5",
+    "photon/O.h5": "8b6fc93ae356948556653774f0d59e6bd0cf754491665a254f09de7c519070e5"
+  },
+  "chain": {
+    "source": "chain_endfb81_fast.xml",
+    "sourceSHA256": "28abc04814d1d4e58890617b4ddf0c7378fbc3d737b4d3de916321b752c4ad06",
+    "waterChainSHA256": "0e8a691b33b6aaa44c16a9f2620ea9044666a9ad9ec54297908f3b92af320bbf",
+    "nuclides": 23,
+    "reductionDepth": 3
+  },
+  "cases": {
+    "01-neutron-transport": {
+      "projectSHA256": "5f67a9fe4a051c35f6c16ec28d53319d364cbf514da707e3ad4703d213c141d5",
+      "windowsGUI": "opened and closed cleanly",
+      "runs": [
+        {
+          "step": "primary",
+          "command": [
+            "--run"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        }
+      ],
+      "meshNonzeroBins": 719,
+      "cellFlux": {
+        "1": {
+          "mean": 9161.09269281941,
+          "std": 70.17287526860798,
+          "unit": "cm^-2 s^-1"
+        },
+        "2": {
+          "mean": 2163.1965248644583,
+          "std": 13.56975871933047,
+          "unit": "cm^-2 s^-1"
+        }
+      }
+    },
+    "02-photon-spectrum": {
+      "projectSHA256": "59da5badd1a4f57d045d3e509725b522439560dae95433f89d2c3a8ce1c78d05",
+      "windowsGUI": "opened and closed cleanly",
+      "runs": [
+        {
+          "step": "primary",
+          "command": [
+            "--run"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        }
+      ],
+      "meshNonzeroBins": 720,
+      "cellFlux": {
+        "1": {
+          "mean": 4731.761447250694,
+          "std": 12.938513153258986,
+          "unit": "cm^-2 s^-1"
+        },
+        "2": {
+          "mean": 1255.2382123856478,
+          "std": 2.601362738605241,
+          "unit": "cm^-2 s^-1"
+        }
+      },
+      "spectrumEnergyEdges_eV": [
+        0,
+        100000,
+        300000,
+        600000,
+        661000,
+        663000
+      ],
+      "spectrum": [
+        {
+          "mean": 105.63217060970896,
+          "std": 3.493699172044411,
+          "unit": "cm^-2 s^-1"
+        },
+        {
+          "mean": 391.2493191507157,
+          "std": 3.001043746936234,
+          "unit": "cm^-2 s^-1"
+        },
+        {
+          "mean": 254.22580292657807,
+          "std": 2.5987456092911705,
+          "unit": "cm^-2 s^-1"
+        },
+        {
+          "mean": 47.28330635171103,
+          "std": 1.2642820592880726,
+          "unit": "cm^-2 s^-1"
+        },
+        {
+          "mean": 456.8476133469336,
+          "std": 1.7786658206568464,
+          "unit": "cm^-2 s^-1"
+        }
+      ]
+    },
+    "03-d1s": {
+      "projectSHA256": "28375812b738b5b3955aa62ef4af1a748e2abb9074bc4eaa7ef61ad91cde61d7",
+      "windowsGUI": "opened and closed cleanly",
+      "runs": [
+        {
+          "step": "primary",
+          "command": [
+            "--tool",
+            "solver-d1s"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        }
+      ],
+      "photonDose": [
+        {
+          "elapsed_s": 30,
+          "cooling_s": 0,
+          "mean": 0.019032092917291188,
+          "std": 0.00017801020210637936,
+          "unit": "Sv/h"
+        },
+        {
+          "elapsed_s": 40,
+          "cooling_s": 10,
+          "mean": 0.007199205852578613,
+          "std": 6.733532115422998e-05,
+          "unit": "Sv/h"
+        },
+        {
+          "elapsed_s": 60,
+          "cooling_s": 30,
+          "mean": 0.0010301030592469364,
+          "std": 9.634718292088153e-06,
+          "unit": "Sv/h"
+        }
+      ],
+      "parentNuclides": [
+        "O15",
+        "N16"
+      ]
+    },
+    "04-cell-r2s": {
+      "projectSHA256": "c55abb5cdaf856d89cd0d7baafe2474161176d5c86f066235df7810c731d5ccd",
+      "windowsGUI": "opened and closed cleanly",
+      "runs": [
+        {
+          "step": "primary",
+          "command": [
+            "--run"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        }
+      ],
+      "photonDose": [
+        {
+          "elapsed_s": 30,
+          "cooling_s": 0,
+          "mean": 0.016192051044707546,
+          "std": 5.191183260576791e-05,
+          "unit": "Sv/h"
+        },
+        {
+          "elapsed_s": 40,
+          "cooling_s": 10,
+          "mean": 0.0061249127540988,
+          "std": 1.963651453035872e-05,
+          "unit": "Sv/h"
+        },
+        {
+          "elapsed_s": 60,
+          "cooling_s": 30,
+          "mean": 0.0008763871314164316,
+          "std": 2.8097034735367997e-06,
+          "unit": "Sv/h"
+        }
+      ],
+      "decayPhotonsPerSecond": [
+        43000761.40706449,
+        16265753.563330969,
+        2327395.944726675
+      ]
+    },
+    "05-magic-weight-windows": {
+      "projectSHA256": "4d8521f548cbc0ce2c10e397aad483942fb0c537b3ee3d794d9cd2e4cef4ad61",
+      "windowsGUI": "opened and closed cleanly",
+      "runs": [
+        {
+          "step": "primary",
+          "command": [
+            "--run"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        },
+        {
+          "step": "analog",
+          "command": [
+            "--run"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        },
+        {
+          "step": "apply",
+          "command": [
+            "--run"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        }
+      ],
+      "meshNonzeroBins": 720,
+      "cellFlux": {
+        "1": {
+          "mean": 9180.390248262194,
+          "std": 53.837459665811934,
+          "unit": "cm^-2 s^-1"
+        },
+        "2": {
+          "mean": 2196.9826723714255,
+          "std": 11.852875042749732,
+          "unit": "cm^-2 s^-1"
+        }
+      },
+      "weights": {
+        "positiveBins": 64,
+        "totalBins": 64
+      },
+      "analog": {
+        "mean": 2170.964600482914,
+        "std": 12.050193050065984,
+        "unit": "cm^-2 s^-1",
+        "relativeError": 0.005550617014844697,
+        "activeSeconds": 0.28749,
+        "FOM_per_s": 112900.20535796137
+      },
+      "apply": {
+        "mean": 2180.4210002395535,
+        "std": 12.616922579155336,
+        "unit": "cm^-2 s^-1",
+        "relativeError": 0.005786461686880272,
+        "activeSeconds": 0.94726,
+        "FOM_per_s": 31528.596421710325
+      },
+      "differenceInCombinedStd": 0.5420106988787848
+    },
+    "06-cell-activation": {
+      "projectSHA256": "13bce0c3a7531a8d8255db71228732eb47fe0d56448d6517a0134b7f0b7046eb",
+      "windowsGUI": "opened and closed cleanly",
+      "runs": [
+        {
+          "step": "primary",
+          "command": [
+            "--run"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        }
+      ],
+      "inventory": [
+        {
+          "timeSeconds": 0.0,
+          "activityBq": 0.0,
+          "decayHeatW": 0.0
+        },
+        {
+          "timeSeconds": 30.0,
+          "activityBq": 58626249.08946282,
+          "decayHeatW": 6.817949310406694e-05
+        },
+        {
+          "timeSeconds": 40.0,
+          "activityBq": 22176354.297647268,
+          "decayHeatW": 2.579002781846982e-05
+        },
+        {
+          "timeSeconds": 60.0,
+          "activityBq": 3173118.101181695,
+          "decayHeatW": 3.6901829309900616e-06
+        }
+      ]
+    },
+    "07-coupled-depletion": {
+      "projectSHA256": "a53cf670c1b6f5ae453da329b47be54110847a2892a74a7430916bb4417e771f",
+      "windowsGUI": "opened and closed cleanly",
+      "runs": [
+        {
+          "step": "primary",
+          "command": [
+            "--tool",
+            "solver-depletion"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        }
+      ],
+      "N16_atoms": {
+        "30.0": 603168111.362735,
+        "40.0": 228158375.23923922,
+        "60.0": 32646189.751966756
+      }
+    },
+    "08-volume-and-slice": {
+      "projectSHA256": "8763c85e887a85051580f75674daaef210d0d84420f1a207f19bd98ae810745a",
+      "windowsGUI": "opened and closed cleanly",
+      "runs": [
+        {
+          "step": "primary",
+          "command": [
+            "--tool",
+            "kernel-volume"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        },
+        {
+          "step": "plot",
+          "command": [
+            "--tool",
+            "kernel-plot"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        }
+      ],
+      "volumes": [
+        {
+          "cell": 1,
+          "sampledCm3": 2143.64,
+          "stdCm3": 7.9227291858298425,
+          "analyticCm3": 2144.660584850632
+        },
+        {
+          "cell": 2,
+          "sampledCm3": 2041.8799999999999,
+          "stdCm3": 7.799283962518611,
+          "analyticCm3": 2044.1296199357587
+        }
+      ]
+    },
+    "09-mesh-r2s": {
+      "projectSHA256": "e82d54600dedec48c98ab229c0481e509f38ad1d792ed4d7b9d1a0a0ac65db89",
+      "windowsGUI": "opened and closed cleanly",
+      "runs": [
+        {
+          "step": "primary",
+          "command": [
+            "--tool",
+            "solver-mesh-r2s"
+          ],
+          "exitCode": 0,
+          "manifestState": "finished",
+          "preflight": "ready"
+        }
+      ],
+      "photonDose": [
+        {
+          "elapsed_s": 30,
+          "cooling_s": 0,
+          "mean": 0.01062842526952831,
+          "std": 1.3482734025373123e-05,
+          "unit": "Sv/h"
+        },
+        {
+          "elapsed_s": 40,
+          "cooling_s": 10,
+          "mean": 0.004020378722224793,
+          "std": 5.1000685066537625e-06,
+          "unit": "Sv/h"
+        },
+        {
+          "elapsed_s": 60,
+          "cooling_s": 30,
+          "mean": 0.0005752585084939167,
+          "std": 7.29746624660812e-07,
+          "unit": "Sv/h"
+        }
+      ],
+      "activeVolume_cm3": 64.0
+    }
+  },
+  "geometryPreview": [
+    {
+      "renderedCells": 1,
+      "unresolved": 0,
+      "triangles": 4032
+    },
+    {
+      "renderedCells": 2,
+      "unresolved": 0,
+      "triangles": 12096
+    }
+  ],
+  "verificationDate": "2026-12-09"
+}

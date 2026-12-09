@@ -32,7 +32,7 @@ OpenMC Project Studio is a bilingual Qt desktop application for building, runnin
 | --- | --- |
 | `src/`, `scripts/`, `data/` | C++/Qt application, OpenMC Python drivers, catalogs and icons |
 | `third_party/` | Bundled source components, attribution and provenance |
-| `examples/` | Public teaching project and STEP assembly |
+| [`examples/`](examples/README.md) | Nine worked Studio projects for transport, shutdown dose, variance reduction, inventory and geometry checks, plus the water sphere and STEP assembly |
 | `docs/manual/` | User guides in English and Simplified Chinese |
 | `packaging/`, `.github/workflows/`, `tests/` | Build and distribution tooling and public smoke tests |
 | [GitHub Releases](https://github.com/githubofWangLei/OpenMC-Project-Studio/releases) | Platform archives, source snapshot, manuals and SHA-256 checksums |
